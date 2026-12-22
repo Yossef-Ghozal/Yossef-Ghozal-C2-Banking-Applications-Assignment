@@ -29,19 +29,32 @@ if (!isAuthenticated)
     return;
 }
 
+// ==================== Account ====================
 const decimal openingBalance = 15000m;
+decimal balance = openingBalance;
+
+// ==================== Withdrawal ====================
 const decimal minWithdrawal = 100m;
 const decimal maxWithdrawal = 5000m;
 const decimal dailyWithdrawalLimit = 10000m;
 const int maxWithdrawalAttempts = 3;
+
+decimal totalWithdrawn = 0m;
+
+// ==================== Deposit ====================
+const decimal maxDepositLimit = 2000m;
+const int maxDepositAttempts = 3;
+
+decimal totalDeposited = 0m;
+
+// ==================== ATM Inventory ====================
 const int denomination200 = 200;
 const int denomination100 = 100;
 
-decimal balance = openingBalance;
-decimal totalWithdrawn = 0m;
 int availableNotes200 = 20;
 int availableNotes100 = 30;
 
+// ==================== Session ====================
 bool isSessionActive = true;
 
 while (isSessionActive)
@@ -162,9 +175,124 @@ while (isSessionActive)
 
             break;
         }
+        
         case "3":
-            Console.WriteLine("Deposit service is not implemented yet.");
+        {
+            int depositAttempts = maxDepositAttempts;
+
+            Console.WriteLine("\n===== CASH DEPOSIT =====");
+            Console.WriteLine("Enter 0 to cancel the deposit.");
+
+            while (depositAttempts > 0)
+            {
+                Console.Write("How many banknotes do you have? ");
+
+                if (!int.TryParse(Console.ReadLine(), out int banknoteCount)
+                    || banknoteCount < 0)
+                {
+                    depositAttempts--;
+
+                    Console.WriteLine("Invalid number of banknotes.");
+                    Console.WriteLine($"Attempts left: {depositAttempts}");
+
+                    continue;
+                }
+
+                if (banknoteCount == 0)
+                {
+                    Console.WriteLine("Deposit cancelled.");
+                    break;
+                }
+
+                decimal acceptedTotal = 0m;
+
+                int acceptedNotes200 = 0;
+                int acceptedNotes100 = 0;
+
+                for (int i = 0; i < banknoteCount; i++)
+                {
+                    Console.Write($"Insert banknote {i + 1}/{banknoteCount}: ");
+
+                    if (!int.TryParse(Console.ReadLine(), out int banknote))
+                    {
+                        Console.WriteLine("Rejected: Invalid banknote input.");
+                        continue;
+                    }
+
+                    if (banknote != denomination100 &&
+                        banknote != denomination200)
+                    {
+                        Console.WriteLine(
+                            "Rejected: Only 100 and 200 EGP notes are accepted.");
+
+                        continue;
+                    }
+
+                    if (acceptedTotal + banknote > maxDepositLimit)
+                    {
+                        Console.WriteLine(
+                            $"Rejected: This banknote would exceed the " +
+                            $"deposit limit of {maxDepositLimit:N2} EGP.");
+
+                        Console.WriteLine(
+                            $"Remaining deposit capacity: " +
+                            $"{maxDepositLimit - acceptedTotal:N2} EGP.");
+
+                        Console.WriteLine(
+                            "Deposit limit exceeded. Stopping banknote intake.");
+
+                        break;
+                    }
+                    
+                    if (banknote == denomination200)
+                    {
+                        acceptedNotes200++;
+                    }
+                    else
+                    {
+                        acceptedNotes100++;
+                    }
+
+                    acceptedTotal += banknote;
+
+                    Console.WriteLine($"Accepted: {banknote} EGP");
+                }
+
+                Console.WriteLine($"\nAccepted total: {acceptedTotal:N2} EGP");
+
+                if (acceptedTotal == 0)
+                {
+                    Console.WriteLine("No deposit was made.");
+                }
+                else
+                {
+                    balance += acceptedTotal;
+                    totalDeposited += acceptedTotal;
+
+                    availableNotes200 += acceptedNotes200;
+                    availableNotes100 += acceptedNotes100;
+
+                    Console.WriteLine("Deposit successful!");
+
+                    Console.WriteLine("\nDeposited banknotes:");
+                    Console.WriteLine($"200 EGP notes: {acceptedNotes200}");
+                    Console.WriteLine($"100 EGP notes: {acceptedNotes100}");
+
+                    Console.WriteLine($"\nCurrent balance: {balance:N2} EGP");
+                    Console.WriteLine($"Total deposited: {totalDeposited:N2} EGP");
+                }
+
+                break;
+            }
+
+            if (depositAttempts == 0)
+            {
+                Console.WriteLine(
+                    "Maximum attempts reached. Returning to main menu.");
+            }
+
             break;
+        }
 
         case "4":
             isSessionActive = false;
