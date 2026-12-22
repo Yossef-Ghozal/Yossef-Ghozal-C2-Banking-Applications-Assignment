@@ -137,3 +137,40 @@ if (annualInterestRate < 0)
     Console.WriteLine("Error: Annual interest rate cannot be negative.");
     return;
 }
+
+// ==================== Customer Data Normalization ====================
+
+
+fullName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(fullName.Trim().ToLowerInvariant());
+email = email.Trim().ToLowerInvariant();
+
+string emailProvider = email.Substring(email.IndexOf('@') + 1);
+string lastFourDigits = nationalId.Substring(nationalId.Length - 4);
+string maskedNationalId = "**********" + lastFourDigits;
+
+string customerReference = $"LN-{applicationDate.ToString(
+    "yyyyMMdd",
+    CultureInfo.InvariantCulture
+    )}-{lastFourDigits}";
+
+// ==================== Age Calculation ====================
+
+int age = applicationDate.Year - dateOfBirth.Year;
+
+if (applicationDate.Month < dateOfBirth.Month || 
+   (applicationDate.Month == dateOfBirth.Month &&
+    applicationDate.Day < dateOfBirth.Day ) )
+{
+    age--;
+}
+
+// ==================== Employment Duration ====================
+
+int employmentMonths =
+    (applicationDate.Year - employmentStartDate.Year) * 12
+    + applicationDate.Month - employmentStartDate.Month;
+
+if (applicationDate.Day < employmentStartDate.Day)
+{
+    employmentMonths--;
+}
