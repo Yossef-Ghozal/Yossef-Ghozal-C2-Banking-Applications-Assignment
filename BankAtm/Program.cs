@@ -259,12 +259,27 @@ while (isSessionActive)
                 }
 
                 Console.WriteLine($"\nAccepted total: {acceptedTotal:N2} EGP");
-                Console.WriteLine($"Accepted 200 EGP notes: {acceptedNotes200}");
-                Console.WriteLine($"Accepted 100 EGP notes: {acceptedNotes100}");
 
                 if (acceptedTotal == 0)
                 {
                     Console.WriteLine("No deposit was made.");
+                }
+                else
+                {
+                    balance += acceptedTotal;
+                    totalDeposited += acceptedTotal;
+
+                    availableNotes200 += acceptedNotes200;
+                    availableNotes100 += acceptedNotes100;
+
+                    Console.WriteLine("Deposit successful!");
+
+                    Console.WriteLine("\nDeposited banknotes:");
+                    Console.WriteLine($"200 EGP notes: {acceptedNotes200}");
+                    Console.WriteLine($"100 EGP notes: {acceptedNotes100}");
+
+                    Console.WriteLine($"\nCurrent balance: {balance:N2} EGP");
+                    Console.WriteLine($"Total deposited: {totalDeposited:N2} EGP");
                 }
 
                 break;
