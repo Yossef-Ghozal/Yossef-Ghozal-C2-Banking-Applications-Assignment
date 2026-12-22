@@ -128,9 +128,22 @@ while (isSessionActive)
                     }
                     else
                     {
-                        Console.WriteLine("Cash dispensing validated.");
+                        balance -= amount;
+                        totalWithdrawn += amount;
+
+                        availableNotes200 -= requiredNotes200;
+                        availableNotes100 -= requiredNotes100;
+
+                        Console.WriteLine("\nWithdrawal successful!");
+                        Console.WriteLine($"Withdrawn amount: {amount:N2} EGP");
+
+                        Console.WriteLine("\nDispensed banknotes:");
                         Console.WriteLine($"200 EGP notes: {requiredNotes200}");
                         Console.WriteLine($"100 EGP notes: {requiredNotes100}");
+
+                        Console.WriteLine($"\nRemaining balance: {balance:N2} EGP");
+                        Console.WriteLine($"Total withdrawn today: {totalWithdrawn:N2} EGP");
+                        Console.WriteLine($"Remaining daily withdrawal limit: " + $"{dailyWithdrawalLimit - totalWithdrawn:N2} EGP");
 
                         break;
                     }
