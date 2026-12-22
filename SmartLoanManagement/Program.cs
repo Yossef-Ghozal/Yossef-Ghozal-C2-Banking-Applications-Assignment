@@ -60,3 +60,80 @@ int durationInMonths = int.Parse(Console.ReadLine()!,
 Console.Write("Annual interest rate (%): ");
 decimal annualInterestRate = decimal.Parse(Console.ReadLine()!,
     CultureInfo.InvariantCulture);
+    
+// ==================== Customer Data Validation ====================
+
+/* Validate national ID */
+bool isNationalIdValid = nationalId.Length == 14;
+
+foreach (char digit in nationalId)
+{
+    if (digit < '0' || digit > '9')
+    {
+        isNationalIdValid = false;
+        break;
+    }
+}
+
+if (!isNationalIdValid)
+{
+    Console.WriteLine("Error: National identification number must contain exactly 14 digits.");
+    return;
+}
+
+/* Validate customer dates */
+if (dateOfBirth > applicationDate)
+{
+    Console.WriteLine("Error: Date of birth cannot be in the future.");
+    return;
+}
+
+if (employmentStartDate > applicationDate)
+{
+    Console.WriteLine("Error: Employment start date cannot be in the future.");
+    return;
+}
+
+if (employmentStartDate < dateOfBirth)
+{
+    Console.WriteLine("Error: Employment start date cannot be earlier than the date of birth.");
+    return;
+}
+
+/* Validate income and expenses */
+if (monthlyNetIncome <= 0)
+{
+    Console.WriteLine("Error: Monthly net income must be greater than zero.");
+    return;
+}
+
+if (monthlyLivingExpenses < 0)
+{
+    Console.WriteLine("Error: Monthly living expenses cannot be negative.");
+    return;
+}
+
+if (existingMonthlyDebtPayments < 0)
+{
+    Console.WriteLine("Error: Existing monthly debt payments cannot be negative.");
+    return;
+}
+
+/* Validate financing request */
+if (requestedAmount <= 0)
+{
+    Console.WriteLine("Error: Requested financing amount must be greater than zero.");
+    return;
+}
+
+if (durationInMonths <= 0)
+{
+    Console.WriteLine("Error: Financing duration must be greater than zero.");
+    return;
+}
+
+if (annualInterestRate < 0)
+{
+    Console.WriteLine("Error: Annual interest rate cannot be negative.");
+    return;
+}
