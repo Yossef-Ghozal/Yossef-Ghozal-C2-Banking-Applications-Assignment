@@ -30,7 +30,13 @@ if (!isAuthenticated)
 }
 
 const decimal openingBalance = 15000m;
+const decimal minWithdrawal = 100m;
+const decimal maxWithdrawal = 5000m;
+const decimal dailyWithdrawalLimit = 10000m;
+const int maxWithdrawalAttempts = 3;
+
 decimal balance = openingBalance;
+decimal totalWithdrawn = 0m;
 
 bool isSessionActive = true;
 
@@ -52,9 +58,71 @@ while (isSessionActive)
             break;
 
         case "2":
-            Console.WriteLine("Withdrawal service is not implemented yet.");
-            break;
+        {
+            int withdrawalAttempts = maxWithdrawalAttempts;
 
+            Console.WriteLine("\n===== CASH WITHDRAWAL =====");
+            Console.WriteLine("Enter 0 to cancel the withdrawal.");
+
+            while (withdrawalAttempts > 0)
+            {
+                Console.Write("Amount to withdraw: ");
+                string? input = Console.ReadLine();
+
+                string errorMessage = "";
+
+                if (!decimal.TryParse(input, out decimal amount))
+                {
+                    errorMessage = "Invalid withdrawal amount.";
+                }
+                else if (amount == 0)
+                {
+                    Console.WriteLine("Withdrawal cancelled.");
+                    break;
+                }
+                else if (amount < minWithdrawal)
+                {
+                    errorMessage =
+                        $"Minimum withdrawal is {minWithdrawal:N2} EGP.";
+                }
+                else if (amount > maxWithdrawal)
+                {
+                    errorMessage =
+                        $"Maximum withdrawal is {maxWithdrawal:N2} EGP.";
+                }
+                else if (amount % 100m != 0)
+                {
+                    errorMessage =
+                        "Withdrawal amount must be a multiple of 100 EGP.";
+                }
+                else if (amount > balance)
+                {
+                    errorMessage = "Insufficient balance.";
+                }
+                else if (amount > dailyWithdrawalLimit - totalWithdrawn)
+                {
+                    errorMessage = "Daily withdrawal limit exceeded.";
+                }
+                else
+                {
+                    Console.WriteLine("Withdrawal amount validated.");
+                    break;
+                }
+
+                withdrawalAttempts--;
+
+                Console.WriteLine(errorMessage);
+                Console.WriteLine($"Attempts left: {withdrawalAttempts}");
+
+                if (withdrawalAttempts == 0)
+                {
+                    Console.WriteLine(
+                        "Maximum attempts reached. Returning to main menu.");
+                }
+            }
+
+            break;
+        }
         case "3":
             Console.WriteLine("Deposit service is not implemented yet.");
             break;
