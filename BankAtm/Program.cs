@@ -29,21 +29,32 @@ if (!isAuthenticated)
     return;
 }
 
+// ==================== Account ====================
 const decimal openingBalance = 15000m;
+decimal balance = openingBalance;
+
+// ==================== Withdrawal ====================
 const decimal minWithdrawal = 100m;
 const decimal maxWithdrawal = 5000m;
 const decimal dailyWithdrawalLimit = 10000m;
 const int maxWithdrawalAttempts = 3;
-const int denomination200 = 200;
-const int denomination100 = 100;
+
+decimal totalWithdrawn = 0m;
+
+// ==================== Deposit ====================
+const decimal maxDepositLimit = 2000m;
 const int maxDepositAttempts = 3;
 
-decimal balance = openingBalance;
-decimal totalWithdrawn = 0m;
 decimal totalDeposited = 0m;
+
+// ==================== ATM Inventory ====================
+const int denomination200 = 200;
+const int denomination100 = 100;
+
 int availableNotes200 = 20;
 int availableNotes100 = 30;
 
+// ==================== Session ====================
 bool isSessionActive = true;
 
 while (isSessionActive)
@@ -217,6 +228,22 @@ while (isSessionActive)
                         continue;
                     }
 
+                    if (acceptedTotal + banknote > maxDepositLimit)
+                    {
+                        Console.WriteLine(
+                            $"Rejected: This banknote would exceed the " +
+                            $"deposit limit of {maxDepositLimit:N2} EGP.");
+
+                        Console.WriteLine(
+                            $"Remaining deposit capacity: " +
+                            $"{maxDepositLimit - acceptedTotal:N2} EGP.");
+
+                        Console.WriteLine(
+                            "Deposit limit exceeded. Stopping banknote intake.");
+
+                        break;
+                    }
+                    
                     if (banknote == denomination200)
                     {
                         acceptedNotes200++;
