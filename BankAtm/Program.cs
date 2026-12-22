@@ -304,3 +304,12 @@ while (isSessionActive)
             break;
     }
 }
+
+// ==================== Session Summary ====================
+
+Console.WriteLine("\n===== SESSION SUMMARY =====");
+
+Console.WriteLine($"Opening balance : {openingBalance:N2} EGP");
+Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+Console.WriteLine($"Final balance   : {balance:N2} EGP");
