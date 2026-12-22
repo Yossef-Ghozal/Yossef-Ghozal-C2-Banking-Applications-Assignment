@@ -34,9 +34,13 @@ const decimal minWithdrawal = 100m;
 const decimal maxWithdrawal = 5000m;
 const decimal dailyWithdrawalLimit = 10000m;
 const int maxWithdrawalAttempts = 3;
+const int denomination200 = 200;
+const int denomination100 = 100;
 
 decimal balance = openingBalance;
 decimal totalWithdrawn = 0m;
+int availableNotes200 = 20;
+int availableNotes100 = 30;
 
 bool isSessionActive = true;
 
@@ -82,18 +86,15 @@ while (isSessionActive)
                 }
                 else if (amount < minWithdrawal)
                 {
-                    errorMessage =
-                        $"Minimum withdrawal is {minWithdrawal:N2} EGP.";
+                    errorMessage = $"Minimum withdrawal is {minWithdrawal:N2} EGP.";
                 }
                 else if (amount > maxWithdrawal)
                 {
-                    errorMessage =
-                        $"Maximum withdrawal is {maxWithdrawal:N2} EGP.";
+                    errorMessage = $"Maximum withdrawal is {maxWithdrawal:N2} EGP.";
                 }
-                else if (amount % 100m != 0)
+                else if (amount % denomination100 != 0)
                 {
-                    errorMessage =
-                        "Withdrawal amount must be a multiple of 100 EGP.";
+                    errorMessage = "Withdrawal amount must be a multiple of 100 EGP.";
                 }
                 else if (amount > balance)
                 {
@@ -105,8 +106,34 @@ while (isSessionActive)
                 }
                 else
                 {
-                    Console.WriteLine("Withdrawal amount validated.");
-                    break;
+                    decimal availableCash = availableNotes200 * denomination200 +
+                                            availableNotes100 * denomination100;
+                    
+                    int requiredNotes200 = Math.Min( (int)(amount / denomination200), availableNotes200);
+                    decimal remainingAmount = amount - requiredNotes200 * denomination200;
+                    int requiredNotes100 = (int)(remainingAmount / denomination100);
+                    
+                    if (amount > availableCash)
+                    {
+                        errorMessage =
+                            $"Insufficient ATM cash. " +
+                            $"Available cash: {availableCash:N2} EGP.";
+                    }
+                    else if (requiredNotes100 > availableNotes100)
+                    {
+                        errorMessage =
+                            $"ATM cannot dispense the exact amount. " +
+                            $"Required 100 EGP notes: {requiredNotes100}, " +
+                            $"Available: {availableNotes100}.";
+                    }
+                    else
+                    {
+                        Console.WriteLine("Cash dispensing validated.");
+                        Console.WriteLine($"200 EGP notes: {requiredNotes200}");
+                        Console.WriteLine($"100 EGP notes: {requiredNotes100}");
+
+                        break;
+                    }
                 }
 
                 withdrawalAttempts--;
@@ -116,8 +143,7 @@ while (isSessionActive)
 
                 if (withdrawalAttempts == 0)
                 {
-                    Console.WriteLine(
-                        "Maximum attempts reached. Returning to main menu.");
+                    Console.WriteLine("Maximum attempts reached. Returning to main menu.");
                 }
             }
 
