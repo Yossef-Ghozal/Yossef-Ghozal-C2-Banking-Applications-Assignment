@@ -29,4 +29,43 @@ if (!isAuthenticated)
     return;
 }
 
-Console.WriteLine("Authentication successful!");
+const decimal openingBalance = 15000m;
+decimal balance = openingBalance;
+
+bool isSessionActive = true;
+
+while (isSessionActive)
+{
+    Console.WriteLine("\n===== ATM SERVICES =====");
+    Console.WriteLine("1. Check Balance");
+    Console.WriteLine("2. Withdraw Cash");
+    Console.WriteLine("3. Deposit Cash");
+    Console.WriteLine("4. Exit");
+
+    Console.Write("Choose: ");
+    string? choice = Console.ReadLine();
+
+    switch (choice)
+    {
+        case "1":
+            Console.WriteLine($"Current balance: {balance:N2} EGP");
+            break;
+
+        case "2":
+            Console.WriteLine("Withdrawal service is not implemented yet.");
+            break;
+
+        case "3":
+            Console.WriteLine("Deposit service is not implemented yet.");
+            break;
+
+        case "4":
+            isSessionActive = false;
+            Console.WriteLine("Thank you for using our ATM.");
+            break;
+
+        default:
+            Console.WriteLine("Invalid choice. Please try again.");
+            break;
+    }
+}
