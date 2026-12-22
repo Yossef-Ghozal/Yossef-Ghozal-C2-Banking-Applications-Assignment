@@ -30,7 +30,17 @@ if (!isAuthenticated)
 }
 
 const decimal openingBalance = 15000m;
+const decimal minWithdrawal = 100m;
+const decimal maxWithdrawal = 5000m;
+const decimal dailyWithdrawalLimit = 10000m;
+const int maxWithdrawalAttempts = 3;
+const int denomination200 = 200;
+const int denomination100 = 100;
+
 decimal balance = openingBalance;
+decimal totalWithdrawn = 0m;
+int availableNotes200 = 20;
+int availableNotes100 = 30;
 
 bool isSessionActive = true;
 
@@ -52,9 +62,106 @@ while (isSessionActive)
             break;
 
         case "2":
-            Console.WriteLine("Withdrawal service is not implemented yet.");
-            break;
+        {
+            int withdrawalAttempts = maxWithdrawalAttempts;
 
+            Console.WriteLine("\n===== CASH WITHDRAWAL =====");
+            Console.WriteLine("Enter 0 to cancel the withdrawal.");
+
+            while (withdrawalAttempts > 0)
+            {
+                Console.Write("Amount to withdraw: ");
+                string? input = Console.ReadLine();
+
+                string errorMessage = "";
+
+                if (!decimal.TryParse(input, out decimal amount))
+                {
+                    errorMessage = "Invalid withdrawal amount.";
+                }
+                else if (amount == 0)
+                {
+                    Console.WriteLine("Withdrawal cancelled.");
+                    break;
+                }
+                else if (amount < minWithdrawal)
+                {
+                    errorMessage = $"Minimum withdrawal is {minWithdrawal:N2} EGP.";
+                }
+                else if (amount > maxWithdrawal)
+                {
+                    errorMessage = $"Maximum withdrawal is {maxWithdrawal:N2} EGP.";
+                }
+                else if (amount % denomination100 != 0)
+                {
+                    errorMessage = "Withdrawal amount must be a multiple of 100 EGP.";
+                }
+                else if (amount > balance)
+                {
+                    errorMessage = "Insufficient balance.";
+                }
+                else if (amount > dailyWithdrawalLimit - totalWithdrawn)
+                {
+                    errorMessage = "Daily withdrawal limit exceeded.";
+                }
+                else
+                {
+                    decimal availableCash = availableNotes200 * denomination200 +
+                                            availableNotes100 * denomination100;
+                    
+                    int requiredNotes200 = Math.Min( (int)(amount / denomination200), availableNotes200);
+                    decimal remainingAmount = amount - requiredNotes200 * denomination200;
+                    int requiredNotes100 = (int)(remainingAmount / denomination100);
+                    
+                    if (amount > availableCash)
+                    {
+                        errorMessage =
+                            $"Insufficient ATM cash. " +
+                            $"Available cash: {availableCash:N2} EGP.";
+                    }
+                    else if (requiredNotes100 > availableNotes100)
+                    {
+                        errorMessage =
+                            $"ATM cannot dispense the exact amount. " +
+                            $"Required 100 EGP notes: {requiredNotes100}, " +
+                            $"Available: {availableNotes100}.";
+                    }
+                    else
+                    {
+                        balance -= amount;
+                        totalWithdrawn += amount;
+
+                        availableNotes200 -= requiredNotes200;
+                        availableNotes100 -= requiredNotes100;
+
+                        Console.WriteLine("\nWithdrawal successful!");
+                        Console.WriteLine($"Withdrawn amount: {amount:N2} EGP");
+
+                        Console.WriteLine("\nDispensed banknotes:");
+                        Console.WriteLine($"200 EGP notes: {requiredNotes200}");
+                        Console.WriteLine($"100 EGP notes: {requiredNotes100}");
+
+                        Console.WriteLine($"\nRemaining balance: {balance:N2} EGP");
+                        Console.WriteLine($"Total withdrawn today: {totalWithdrawn:N2} EGP");
+                        Console.WriteLine($"Remaining daily withdrawal limit: " + $"{dailyWithdrawalLimit - totalWithdrawn:N2} EGP");
+
+                        break;
+                    }
+                }
+
+                withdrawalAttempts--;
+
+                Console.WriteLine(errorMessage);
+                Console.WriteLine($"Attempts left: {withdrawalAttempts}");
+
+                if (withdrawalAttempts == 0)
+                {
+                    Console.WriteLine("Maximum attempts reached. Returning to main menu.");
+                }
+            }
+
+            break;
+        }
         case "3":
             Console.WriteLine("Deposit service is not implemented yet.");
             break;
