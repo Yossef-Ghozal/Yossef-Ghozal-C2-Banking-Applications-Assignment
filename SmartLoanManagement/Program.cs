@@ -174,3 +174,19 @@ if (applicationDate.Day < employmentStartDate.Day)
 {
     employmentMonths--;
 }
+
+decimal annualRate = annualInterestRate / 100m;
+decimal monthlyRate = annualRate / 12m;
+
+decimal flatTotalInterest = Math.Round(
+    requestedAmount * annualRate * durationInMonths / 12m,
+    2, MidpointRounding.AwayFromZero);
+
+decimal flatTotalRepayment = Math.Round(
+    requestedAmount + flatTotalInterest,
+    2, MidpointRounding.AwayFromZero);
+
+decimal flatMonthlyInstallment = Math.Round(
+    flatTotalRepayment / durationInMonths,
+    2, MidpointRounding.AwayFromZero);
+    
