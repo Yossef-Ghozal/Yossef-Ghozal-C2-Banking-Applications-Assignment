@@ -220,4 +220,55 @@ reducingMonthlyInstallment = Math.Round(
 // ==================== Reducing Balance Plan ====================
 
 
-    
+decimal reducingTotalInterest = 0m;
+decimal remainingBalance = requestedAmount;
+
+for (int month = 1; month <= durationInMonths; month++)
+{
+    decimal monthlyInterest = Math.Round(
+        remainingBalance * monthlyRate,
+        2, MidpointRounding.AwayFromZero);
+
+    decimal payment = reducingMonthlyInstallment;
+
+    if (month == durationInMonths)
+    {
+        payment = remainingBalance + monthlyInterest;
+    }
+
+    decimal principal = payment - monthlyInterest;
+
+    remainingBalance -= principal;
+
+    reducingTotalInterest += monthlyInterest;
+}
+
+decimal reducingTotalRepayment = Math.Round(
+    requestedAmount + reducingTotalInterest,
+    2, MidpointRounding.AwayFromZero);
+
+// ==================== Financing Plans Comparison ====================
+
+decimal monthlyInstallmentDifference = Math.Abs(
+    flatMonthlyInstallment - reducingMonthlyInstallment);
+
+decimal totalInterestDifference = Math.Abs(
+    flatTotalInterest - reducingTotalInterest);
+
+decimal totalRepaymentDifference = Math.Abs(
+    flatTotalRepayment - reducingTotalRepayment);
+
+string lowerCostPlan;
+
+if (flatTotalRepayment < reducingTotalRepayment)
+{
+    lowerCostPlan = "Flat Interest";
+}
+else if (reducingTotalRepayment < flatTotalRepayment)
+{
+    lowerCostPlan = "Reducing Balance";
+}
+else
+{
+    lowerCostPlan = "Both plans cost the same";
+}
