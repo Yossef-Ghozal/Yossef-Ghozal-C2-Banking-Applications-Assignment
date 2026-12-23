@@ -415,3 +415,15 @@ else
     riskLevel = "Unacceptable Risk";
 }
 
+// ==================== Payment Dates Calculation ====================
+
+DateTime firstPaymentDate = default;
+DateTime finalPaymentDate = default;
+
+if (isApproved)
+{
+    firstPaymentDate = applicationDate.AddMonths(1);
+
+    finalPaymentDate =
+        applicationDate.AddMonths(durationInMonths);
+}
