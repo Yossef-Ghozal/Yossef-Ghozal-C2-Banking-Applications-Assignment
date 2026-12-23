@@ -283,4 +283,15 @@ decimal disposableIncomeBeforeFinancing =
 decimal currentDebtToIncomeRatio =
     existingMonthlyDebtPayments / monthlyNetIncome * 100m;
     
-    
+// ==================== Financial Position After Financing ====================
+
+decimal totalMonthlyDebtAfterFinancing =
+    existingMonthlyDebtPayments + reducingMonthlyInstallment;
+
+decimal updatedDebtToIncomeRatio =
+    totalMonthlyDebtAfterFinancing / monthlyNetIncome * 100m;
+
+decimal remainingMonthlyIncome =
+    monthlyNetIncome
+    - monthlyLivingExpenses
+    - totalMonthlyDebtAfterFinancing;
