@@ -553,3 +553,38 @@ Console.WriteLine(FormattableString.Invariant(
 Console.WriteLine();
 Console.WriteLine($"{"Lower Total Cost",-40}: {lowerCostPlan}");
 
+// ==================== Risk and Eligibility Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("RISK AND ELIGIBILITY");
+
+Console.WriteLine($"{"Risk Classification",-40}: {riskLevel}");
+Console.WriteLine($"{"Application Decision",-40}: {applicationDecision}");
+
+if (isApproved)
+{
+    Console.WriteLine(FormattableString.Invariant(
+        $"{"First Payment Date",-40}: {firstPaymentDate:dd/MM/yyyy}"));
+
+    Console.WriteLine(FormattableString.Invariant(
+        $"{"Final Payment Date",-40}: {finalPaymentDate:dd/MM/yyyy}"));
+
+    // ==================== Repayment Schedule Report ====================
+
+    Console.WriteLine(sectionSeparator);
+    Console.WriteLine("MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+
+    Console.WriteLine(
+        $"{"No.",3} {"Due Date",-10} {"Opening Balance",18} {"Payment",12} {"Interest",12} {"Principal",12} {"Closing Balance",18}");
+
+    Console.WriteLine(repaymentSchedule);
+}
+else
+{
+    Console.WriteLine();
+    Console.WriteLine("REJECTION REASONS");
+
+    Console.WriteLine(rejectionReasons);
+}
+
+Console.WriteLine(reportBorder);
