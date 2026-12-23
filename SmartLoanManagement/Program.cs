@@ -415,3 +415,52 @@ else
     riskLevel = "Unacceptable Risk";
 }
 
+// ==================== Payment Dates Calculation ====================
+
+DateTime firstPaymentDate = default;
+DateTime finalPaymentDate = default;
+
+if (isApproved)
+{
+    firstPaymentDate = applicationDate.AddMonths(1);
+
+    finalPaymentDate =
+        applicationDate.AddMonths(durationInMonths);
+}
+
+// ==================== Monthly Repayment Schedule ====================
+
+string repaymentSchedule = string.Empty;
+
+if (isApproved)
+{
+    decimal openingBalance = requestedAmount;
+
+    for (int month = 1; month <= durationInMonths; month++)
+    {
+        DateTime dueDate = applicationDate.AddMonths(month);
+
+        decimal interest = Math.Round(
+            openingBalance * monthlyRate,
+            2, MidpointRounding.AwayFromZero);
+
+        decimal payment = reducingMonthlyInstallment;
+
+        if (month == durationInMonths)
+        {
+            payment = openingBalance + interest;
+        }
+
+        decimal principal = payment - interest;
+
+        decimal closingBalance = openingBalance - principal;
+
+        repaymentSchedule += FormattableString.Invariant(
+            $"{month,3} {dueDate:dd/MM/yyyy} {openingBalance,18:N2} {payment,12:N2} {interest,12:N2} {principal,12:N2} {closingBalance,18:N2}\n");
+
+        openingBalance = closingBalance;
+    }
+}
+
+repaymentSchedule = repaymentSchedule.TrimEnd();
+
