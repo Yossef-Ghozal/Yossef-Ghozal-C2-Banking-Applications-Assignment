@@ -295,3 +295,46 @@ decimal remainingMonthlyIncome =
     monthlyNetIncome
     - monthlyLivingExpenses
     - totalMonthlyDebtAfterFinancing;
+    
+    
+// ==================== Eligibility Policies ====================
+
+const int minCustomerAge = 21;
+const int maxCustomerAge = 60;
+
+const decimal minMonthlyNetIncome = 5000m;
+const int minEmploymentMonths = 6;
+
+const int minFinancingDuration = 6;
+const int maxFinancingDuration = 60;
+
+const decimal maxRequestedAmount = 500000m;
+const decimal maxDebtToIncomeRatio = 40m;
+const decimal minRemainingMonthlyIncome = 2000m;
+
+// Evaluate eligibility policies
+
+bool isAgeEligible =
+    age >= minCustomerAge &&
+    age <= maxCustomerAge;
+
+bool isIncomeEligible =
+    monthlyNetIncome >= minMonthlyNetIncome;
+
+bool isEmploymentEligible =
+    employmentMonths >= minEmploymentMonths;
+
+bool isDurationEligible =
+    durationInMonths >= minFinancingDuration &&
+    durationInMonths <= maxFinancingDuration;
+
+bool isAmountEligible =
+    requestedAmount <= maxRequestedAmount;
+
+bool isDebtToIncomeEligible =
+    updatedDebtToIncomeRatio <= maxDebtToIncomeRatio;
+
+bool isRemainingIncomeEligible =
+    remainingMonthlyIncome >= minRemainingMonthlyIncome;
+    
+    
