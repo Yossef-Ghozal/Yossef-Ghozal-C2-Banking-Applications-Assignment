@@ -175,8 +175,12 @@ if (applicationDate.Day < employmentStartDate.Day)
     employmentMonths--;
 }
 
+// ==================== Financing Rates ====================
+
 decimal annualRate = annualInterestRate / 100m;
 decimal monthlyRate = annualRate / 12m;
+
+// ==================== Flat Interest Plan ====================
 
 decimal flatTotalInterest = Math.Round(
     requestedAmount * annualRate * durationInMonths / 12m,
@@ -189,4 +193,31 @@ decimal flatTotalRepayment = Math.Round(
 decimal flatMonthlyInstallment = Math.Round(
     flatTotalRepayment / durationInMonths,
     2, MidpointRounding.AwayFromZero);
+
+// Reducing Balance Plan
+decimal reducingMonthlyInstallment;
+
+if (monthlyRate == 0)
+{
+    reducingMonthlyInstallment =
+        requestedAmount / durationInMonths;
+}
+else
+{
+    decimal growthFactor = (decimal)Math.Pow(
+        (double)(1m + monthlyRate),
+        durationInMonths);
+
+    reducingMonthlyInstallment =
+        requestedAmount * monthlyRate * growthFactor
+        / (growthFactor - 1m);
+}
+
+reducingMonthlyInstallment = Math.Round(
+    reducingMonthlyInstallment,
+    2, MidpointRounding.AwayFromZero);
+
+// ==================== Reducing Balance Plan ====================
+
+
     
