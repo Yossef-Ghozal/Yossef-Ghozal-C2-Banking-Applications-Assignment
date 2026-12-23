@@ -391,3 +391,27 @@ if (!isRemainingIncomeEligible)
 
 rejectionReasons = rejectionReasons.TrimEnd();
 
+// ==================== Risk Level Classification ====================
+
+const decimal lowRiskMaxRatio = 20m;
+const decimal mediumRiskMaxRatio = 30m;
+
+string riskLevel;
+
+if (updatedDebtToIncomeRatio <= lowRiskMaxRatio)
+{
+    riskLevel = "Low Risk";
+}
+else if (updatedDebtToIncomeRatio <= mediumRiskMaxRatio)
+{
+    riskLevel = "Medium Risk";
+}
+else if (updatedDebtToIncomeRatio <= maxDebtToIncomeRatio)
+{
+    riskLevel = "High Risk";
+}
+else
+{
+    riskLevel = "Unacceptable Risk";
+}
+
