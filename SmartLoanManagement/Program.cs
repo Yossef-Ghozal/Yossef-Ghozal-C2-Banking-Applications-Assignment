@@ -295,3 +295,123 @@ decimal remainingMonthlyIncome =
     monthlyNetIncome
     - monthlyLivingExpenses
     - totalMonthlyDebtAfterFinancing;
+    
+    
+// ==================== Eligibility Policies ====================
+
+const int minCustomerAge = 21;
+const int maxCustomerAge = 60;
+
+const decimal minMonthlyNetIncome = 5000m;
+const int minEmploymentMonths = 6;
+
+const int minFinancingDuration = 6;
+const int maxFinancingDuration = 60;
+
+const decimal maxRequestedAmount = 500000m;
+const decimal maxDebtToIncomeRatio = 40m;
+const decimal minRemainingMonthlyIncome = 2000m;
+
+// Evaluate eligibility policies
+
+bool isAgeEligible =
+    age >= minCustomerAge &&
+    age <= maxCustomerAge;
+
+bool isIncomeEligible =
+    monthlyNetIncome >= minMonthlyNetIncome;
+
+bool isEmploymentEligible =
+    employmentMonths >= minEmploymentMonths;
+
+bool isDurationEligible =
+    durationInMonths >= minFinancingDuration &&
+    durationInMonths <= maxFinancingDuration;
+
+bool isAmountEligible =
+    requestedAmount <= maxRequestedAmount;
+
+bool isDebtToIncomeEligible =
+    updatedDebtToIncomeRatio <= maxDebtToIncomeRatio;
+
+bool isRemainingIncomeEligible =
+    remainingMonthlyIncome >= minRemainingMonthlyIncome;
+    
+// ==================== Application Decision ====================
+
+bool isApproved =
+    isAgeEligible &&
+    isIncomeEligible &&
+    isEmploymentEligible &&
+    isDurationEligible &&
+    isAmountEligible &&
+    isDebtToIncomeEligible &&
+    isRemainingIncomeEligible;
+
+string applicationDecision = isApproved ? "APPROVED" : "REJECTED";
+
+// ==================== Rejection Reasons ====================
+
+string rejectionReasons = string.Empty;
+
+if (!isAgeEligible)
+{
+    rejectionReasons += "Customer age must be between 21 and 60 years.\n";
+}
+
+if (!isIncomeEligible)
+{
+    rejectionReasons += "Monthly net income must be at least 5,000.00 EGP.\n";
+}
+
+if (!isEmploymentEligible)
+{
+    rejectionReasons += "Employment duration must be at least 6 completed months.\n";
+}
+
+if (!isDurationEligible)
+{
+    rejectionReasons += "Financing duration must be between 6 and 60 months.\n";
+}
+
+if (!isAmountEligible)
+{
+    rejectionReasons += "Requested financing amount must not exceed 500,000.00 EGP.\n";
+}
+
+if (!isDebtToIncomeEligible)
+{
+    rejectionReasons += "Updated debt-to-income ratio must not exceed 40.00%.\n";
+}
+
+if (!isRemainingIncomeEligible)
+{
+    rejectionReasons += "Remaining monthly income must be at least 2,000.00 EGP.\n";
+}
+
+rejectionReasons = rejectionReasons.TrimEnd();
+
+// ==================== Risk Level Classification ====================
+
+const decimal lowRiskMaxRatio = 20m;
+const decimal mediumRiskMaxRatio = 30m;
+
+string riskLevel;
+
+if (updatedDebtToIncomeRatio <= lowRiskMaxRatio)
+{
+    riskLevel = "Low Risk";
+}
+else if (updatedDebtToIncomeRatio <= mediumRiskMaxRatio)
+{
+    riskLevel = "Medium Risk";
+}
+else if (updatedDebtToIncomeRatio <= maxDebtToIncomeRatio)
+{
+    riskLevel = "High Risk";
+}
+else
+{
+    riskLevel = "Unacceptable Risk";
+}
+
