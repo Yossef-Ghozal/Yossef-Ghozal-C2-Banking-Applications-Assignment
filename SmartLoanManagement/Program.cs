@@ -337,4 +337,57 @@ bool isDebtToIncomeEligible =
 bool isRemainingIncomeEligible =
     remainingMonthlyIncome >= minRemainingMonthlyIncome;
     
-    
+// ==================== Application Decision ====================
+
+bool isApproved =
+    isAgeEligible &&
+    isIncomeEligible &&
+    isEmploymentEligible &&
+    isDurationEligible &&
+    isAmountEligible &&
+    isDebtToIncomeEligible &&
+    isRemainingIncomeEligible;
+
+string applicationDecision = isApproved ? "APPROVED" : "REJECTED";
+
+// ==================== Rejection Reasons ====================
+
+string rejectionReasons = string.Empty;
+
+if (!isAgeEligible)
+{
+    rejectionReasons += "Customer age must be between 21 and 60 years.\n";
+}
+
+if (!isIncomeEligible)
+{
+    rejectionReasons += "Monthly net income must be at least 5,000.00 EGP.\n";
+}
+
+if (!isEmploymentEligible)
+{
+    rejectionReasons += "Employment duration must be at least 6 completed months.\n";
+}
+
+if (!isDurationEligible)
+{
+    rejectionReasons += "Financing duration must be between 6 and 60 months.\n";
+}
+
+if (!isAmountEligible)
+{
+    rejectionReasons += "Requested financing amount must not exceed 500,000.00 EGP.\n";
+}
+
+if (!isDebtToIncomeEligible)
+{
+    rejectionReasons += "Updated debt-to-income ratio must not exceed 40.00%.\n";
+}
+
+if (!isRemainingIncomeEligible)
+{
+    rejectionReasons += "Remaining monthly income must be at least 2,000.00 EGP.\n";
+}
+
+rejectionReasons = rejectionReasons.TrimEnd();
+
