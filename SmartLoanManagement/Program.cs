@@ -464,3 +464,42 @@ if (isApproved)
 
 repaymentSchedule = repaymentSchedule.TrimEnd();
 
+// ==================== Final Financing Report ====================
+
+string reportBorder = new string('=', 100);
+string sectionSeparator = new string('-', 100);
+
+Console.WriteLine();
+Console.WriteLine(reportBorder);
+Console.WriteLine("             SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+Console.WriteLine(reportBorder);
+
+Console.WriteLine($"{"Customer Reference",-40}: {customerReference}");
+Console.WriteLine($"{"Application Date",-40}: {applicationDate:dd/MM/yyyy}");
+
+// ==================== Customer Profile Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("CUSTOMER PROFILE");
+
+Console.WriteLine($"{"Full Name",-40}: {fullName}");
+Console.WriteLine($"{"National ID",-40}: {maskedNationalId}");
+Console.WriteLine($"{"Email",-40}: {email}");
+Console.WriteLine($"{"Email Provider",-40}: {emailProvider}");
+Console.WriteLine($"{"Date of Birth",-40}: {dateOfBirth:dd/MM/yyyy}");
+Console.WriteLine($"{"Age",-40}: {age} years");
+Console.WriteLine($"{"Employment Start Date",-40}: {employmentStartDate:dd/MM/yyyy}");
+Console.WriteLine($"{"Employment Duration",-40}: {employmentMonths} months");
+
+// ==================== Requested Financing Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("REQUESTED FINANCING");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Financing Amount",-40}: {requestedAmount:N2} EGP"));
+
+Console.WriteLine($"{"Financing Duration",-40}: {durationInMonths} months");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Annual Interest Rate",-40}: {annualInterestRate:F2}%"));
