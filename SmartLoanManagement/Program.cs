@@ -174,3 +174,101 @@ if (applicationDate.Day < employmentStartDate.Day)
 {
     employmentMonths--;
 }
+
+// ==================== Financing Rates ====================
+
+decimal annualRate = annualInterestRate / 100m;
+decimal monthlyRate = annualRate / 12m;
+
+// ==================== Flat Interest Plan ====================
+
+decimal flatTotalInterest = Math.Round(
+    requestedAmount * annualRate * durationInMonths / 12m,
+    2, MidpointRounding.AwayFromZero);
+
+decimal flatTotalRepayment = Math.Round(
+    requestedAmount + flatTotalInterest,
+    2, MidpointRounding.AwayFromZero);
+
+decimal flatMonthlyInstallment = Math.Round(
+    flatTotalRepayment / durationInMonths,
+    2, MidpointRounding.AwayFromZero);
+
+// Reducing Balance Plan
+decimal reducingMonthlyInstallment;
+
+if (monthlyRate == 0)
+{
+    reducingMonthlyInstallment =
+        requestedAmount / durationInMonths;
+}
+else
+{
+    decimal growthFactor = (decimal)Math.Pow(
+        (double)(1m + monthlyRate),
+        durationInMonths);
+
+    reducingMonthlyInstallment =
+        requestedAmount * monthlyRate * growthFactor
+        / (growthFactor - 1m);
+}
+
+reducingMonthlyInstallment = Math.Round(
+    reducingMonthlyInstallment,
+    2, MidpointRounding.AwayFromZero);
+
+// ==================== Reducing Balance Plan ====================
+
+
+decimal reducingTotalInterest = 0m;
+decimal remainingBalance = requestedAmount;
+
+for (int month = 1; month <= durationInMonths; month++)
+{
+    decimal monthlyInterest = Math.Round(
+        remainingBalance * monthlyRate,
+        2, MidpointRounding.AwayFromZero);
+
+    decimal payment = reducingMonthlyInstallment;
+
+    if (month == durationInMonths)
+    {
+        payment = remainingBalance + monthlyInterest;
+    }
+
+    decimal principal = payment - monthlyInterest;
+
+    remainingBalance -= principal;
+
+    reducingTotalInterest += monthlyInterest;
+}
+
+decimal reducingTotalRepayment = Math.Round(
+    requestedAmount + reducingTotalInterest,
+    2, MidpointRounding.AwayFromZero);
+
+// ==================== Financing Plans Comparison ====================
+
+decimal monthlyInstallmentDifference = Math.Abs(
+    flatMonthlyInstallment - reducingMonthlyInstallment);
+
+decimal totalInterestDifference = Math.Abs(
+    flatTotalInterest - reducingTotalInterest);
+
+decimal totalRepaymentDifference = Math.Abs(
+    flatTotalRepayment - reducingTotalRepayment);
+
+string lowerCostPlan;
+
+if (flatTotalRepayment < reducingTotalRepayment)
+{
+    lowerCostPlan = "Flat Interest";
+}
+else if (reducingTotalRepayment < flatTotalRepayment)
+{
+    lowerCostPlan = "Reducing Balance";
+}
+else
+{
+    lowerCostPlan = "Both plans cost the same";
+}
