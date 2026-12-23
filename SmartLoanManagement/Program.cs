@@ -272,3 +272,15 @@ else
 {
     lowerCostPlan = "Both plans cost the same";
 }
+
+// ==================== Financial Position Before Financing ====================
+
+decimal disposableIncomeBeforeFinancing =
+    monthlyNetIncome
+    - monthlyLivingExpenses
+    - existingMonthlyDebtPayments;
+
+decimal currentDebtToIncomeRatio =
+    existingMonthlyDebtPayments / monthlyNetIncome * 100m;
+    
+    
