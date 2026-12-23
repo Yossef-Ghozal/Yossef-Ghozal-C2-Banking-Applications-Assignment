@@ -503,3 +503,53 @@ Console.WriteLine($"{"Financing Duration",-40}: {durationInMonths} months");
 
 Console.WriteLine(FormattableString.Invariant(
     $"{"Annual Interest Rate",-40}: {annualInterestRate:F2}%"));
+    
+// ==================== Financial Position Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("FINANCIAL POSITION");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Monthly Net Income",-40}: {monthlyNetIncome:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Monthly Living Expenses",-40}: {monthlyLivingExpenses:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Existing Monthly Debt Payments",-40}: {existingMonthlyDebtPayments:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Disposable Income Before Financing",-40}: {disposableIncomeBeforeFinancing:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Current Debt-to-Income Ratio",-40}: {currentDebtToIncomeRatio:F2}%"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Total Monthly Debt After Financing",-40}: {totalMonthlyDebtAfterFinancing:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Updated Debt-to-Income Ratio",-40}: {updatedDebtToIncomeRatio:F2}%"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Remaining Monthly Income",-40}: {remainingMonthlyIncome:N2} EGP"));
+    
+// ==================== Financing Plans Comparison Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("FINANCING PLANS COMPARISON");
+
+Console.WriteLine(
+    $"{"EGP",-30}{"Flat Interest",20}{"Reducing Balance",25}{"Difference",20}");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Monthly Installment",-30}{flatMonthlyInstallment,20:N2}{reducingMonthlyInstallment,25:N2}{monthlyInstallmentDifference,20:N2}"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Total Interest",-30}{flatTotalInterest,20:N2}{reducingTotalInterest,25:N2}{totalInterestDifference,20:N2}"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Total Repayment",-30}{flatTotalRepayment,20:N2}{reducingTotalRepayment,25:N2}{totalRepaymentDifference,20:N2}"));
+
+Console.WriteLine();
+Console.WriteLine($"{"Lower Total Cost",-40}: {lowerCostPlan}");
+
