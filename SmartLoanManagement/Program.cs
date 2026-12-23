@@ -464,3 +464,127 @@ if (isApproved)
 
 repaymentSchedule = repaymentSchedule.TrimEnd();
 
+// ==================== Final Financing Report ====================
+
+string reportBorder = new string('=', 100);
+string sectionSeparator = new string('-', 100);
+
+Console.WriteLine();
+Console.WriteLine(reportBorder);
+Console.WriteLine("             SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+Console.WriteLine(reportBorder);
+
+Console.WriteLine($"{"Customer Reference",-40}: {customerReference}");
+Console.WriteLine($"{"Application Date",-40}: {applicationDate:dd/MM/yyyy}");
+
+// ==================== Customer Profile Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("CUSTOMER PROFILE");
+
+Console.WriteLine($"{"Full Name",-40}: {fullName}");
+Console.WriteLine($"{"National ID",-40}: {maskedNationalId}");
+Console.WriteLine($"{"Email",-40}: {email}");
+Console.WriteLine($"{"Email Provider",-40}: {emailProvider}");
+Console.WriteLine($"{"Date of Birth",-40}: {dateOfBirth:dd/MM/yyyy}");
+Console.WriteLine($"{"Age",-40}: {age} years");
+Console.WriteLine($"{"Employment Start Date",-40}: {employmentStartDate:dd/MM/yyyy}");
+Console.WriteLine($"{"Employment Duration",-40}: {employmentMonths} months");
+
+// ==================== Requested Financing Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("REQUESTED FINANCING");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Financing Amount",-40}: {requestedAmount:N2} EGP"));
+
+Console.WriteLine($"{"Financing Duration",-40}: {durationInMonths} months");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Annual Interest Rate",-40}: {annualInterestRate:F2}%"));
+    
+// ==================== Financial Position Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("FINANCIAL POSITION");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Monthly Net Income",-40}: {monthlyNetIncome:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Monthly Living Expenses",-40}: {monthlyLivingExpenses:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Existing Monthly Debt Payments",-40}: {existingMonthlyDebtPayments:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Disposable Income Before Financing",-40}: {disposableIncomeBeforeFinancing:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Current Debt-to-Income Ratio",-40}: {currentDebtToIncomeRatio:F2}%"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Total Monthly Debt After Financing",-40}: {totalMonthlyDebtAfterFinancing:N2} EGP"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Updated Debt-to-Income Ratio",-40}: {updatedDebtToIncomeRatio:F2}%"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Remaining Monthly Income",-40}: {remainingMonthlyIncome:N2} EGP"));
+    
+// ==================== Financing Plans Comparison Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("FINANCING PLANS COMPARISON");
+
+Console.WriteLine(
+    $"{"EGP",-30}{"Flat Interest",20}{"Reducing Balance",25}{"Difference",20}");
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Monthly Installment",-30}{flatMonthlyInstallment,20:N2}{reducingMonthlyInstallment,25:N2}{monthlyInstallmentDifference,20:N2}"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Total Interest",-30}{flatTotalInterest,20:N2}{reducingTotalInterest,25:N2}{totalInterestDifference,20:N2}"));
+
+Console.WriteLine(FormattableString.Invariant(
+    $"{"Total Repayment",-30}{flatTotalRepayment,20:N2}{reducingTotalRepayment,25:N2}{totalRepaymentDifference,20:N2}"));
+
+Console.WriteLine();
+Console.WriteLine($"{"Lower Total Cost",-40}: {lowerCostPlan}");
+
+// ==================== Risk and Eligibility Report ====================
+
+Console.WriteLine(sectionSeparator);
+Console.WriteLine("RISK AND ELIGIBILITY");
+
+Console.WriteLine($"{"Risk Classification",-40}: {riskLevel}");
+Console.WriteLine($"{"Application Decision",-40}: {applicationDecision}");
+
+if (isApproved)
+{
+    Console.WriteLine(FormattableString.Invariant(
+        $"{"First Payment Date",-40}: {firstPaymentDate:dd/MM/yyyy}"));
+
+    Console.WriteLine(FormattableString.Invariant(
+        $"{"Final Payment Date",-40}: {finalPaymentDate:dd/MM/yyyy}"));
+
+    // ==================== Repayment Schedule Report ====================
+
+    Console.WriteLine(sectionSeparator);
+    Console.WriteLine("MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+
+    Console.WriteLine(
+        $"{"No.",3} {"Due Date",-10} {"Opening Balance",18} {"Payment",12} {"Interest",12} {"Principal",12} {"Closing Balance",18}");
+
+    Console.WriteLine(repaymentSchedule);
+}
+else
+{
+    Console.WriteLine();
+    Console.WriteLine("REJECTION REASONS");
+
+    Console.WriteLine(rejectionReasons);
+}
+
+Console.WriteLine(reportBorder);
