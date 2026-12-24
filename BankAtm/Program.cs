@@ -42,7 +42,7 @@ const int maxWithdrawalAttempts = 3;
 decimal totalWithdrawn = 0m;
 
 // ==================== Deposit ====================
-const decimal maxDepositLimit = 2000m;
+const decimal maxDepositLimit = 20000m;
 const int maxDepositAttempts = 3;
 
 decimal totalDeposited = 0m;

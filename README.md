@@ -1,5 +1,7 @@
 # Banking Applications (.NET 10)
 
+**Author:** Yossef Ghozal
+
 C# Fundamentals individual assignment simulating two standalone banking console applications built without custom classes, custom methods, collections, LINQ, or external packages.
 
 ## Projects
@@ -20,4 +22,20 @@ C# Fundamentals individual assignment simulating two standalone banking console 
 ├── .gitignore
 ├── LinkedIn.md
 └── README.md
+```
+
+## How to Run
+
+Run the following commands from the repository root directory.
+
+### Bank ATM System
+
+```bash
+dotnet run --project BankAtm/BankAtm.csproj
+```
+
+### Smart Loan Management System
+
+```bash
+dotnet run --project SmartLoanManagement/SmartLoanManagement.csproj
 ```
